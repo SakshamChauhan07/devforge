@@ -14,7 +14,7 @@ export interface JsonResult {
 
 function measureValue(value: unknown, depth = 1): { keys: number; maxDepth: number } {
   if (value === null || typeof value !== 'object') {
-    return { keys: 0, maxDepth: depth };
+    return { keys: 0, maxDepth: Math.max(0, depth - 1) };
   }
 
   if (Array.isArray(value)) {
